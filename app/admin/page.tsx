@@ -1,6 +1,11 @@
 import { supabaseAdmin, Ticket } from "@/lib/supabase";
 import AdminDashboard, { EventGroup } from "./AdminDashboard";
 import Link from "next/link";
+import SalesControls from "./SalesControls";
+import { getSalesFlags } from "@/lib/settings";
+import { getPresaleSold } from "@/lib/availability";
+import { SALES_OPEN, PRESALE_LIMIT } from "@/lib/tickets";
+import { EVENT_NAME, EVENT_DATE } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -20,6 +25,9 @@ export default async function AdminPage() {
   const list = all.filter((t) => !isPass(t));
   const groups = groupByEvent(list);
 
+  const flags = await getSalesFlags();
+  const presaleSold = await getPresaleSold();
+
   return (
     <main className="min-h-screen px-6 py-10 max-w-4xl mx-auto text-ink bg-paper">
       <div className="flex items-center justify-between mb-8">
@@ -31,6 +39,15 @@ export default async function AdminPage() {
           Open scanner →
         </Link>
       </div>
+
+      <SalesControls
+        masterOn={SALES_OPEN}
+        presaleClosed={flags.presaleClosed}
+        salesClosed={flags.salesClosed}
+        presaleSold={presaleSold}
+        presaleLimit={PRESALE_LIMIT}
+        eventName={`${EVENT_NAME} · ${EVENT_DATE}`}
+      />
 
       <AdminDashboard groups={groups} />
 

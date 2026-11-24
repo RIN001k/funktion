@@ -1,6 +1,7 @@
 "use client";
 
 import ScaledCanvas from "./ScaledCanvas";
+import { useSalesOpen } from "./useSalesOpen";
 import { openTicketChooser } from "./TicketChooser";
 
 const DESIGN_WIDTH = 1440;
@@ -112,7 +113,8 @@ const VERTICAL_NUMBERS: [string, number][] = [
   ["01", 915], ["26", 956], ["27", 992],
 ];
 
-export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolean }) {
+export default function DesktopCanvas({ salesOpen: salesOpenInitial = true }: { salesOpen?: boolean }) {
+  const salesOpen = useSalesOpen(salesOpenInitial);
   return (
     <ScaledCanvas width={DESIGN_WIDTH} height={DESIGN_HEIGHT}>
       <div style={{ position: "relative", width: DESIGN_WIDTH, height: DESIGN_HEIGHT, background: "#FFFFFF" }}>
@@ -182,13 +184,13 @@ export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolea
             top: 934,
             width: 72,
             height: 60,
-            backgroundImage: "url(/gallery/v4/techno-thumb.jpg)",
+            backgroundImage: "url(/gallery/v4/xmas-thumb.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
         <T left={130} top={930} width={260} weight={600} size={11} lh={13}>
-          NEXT EVENT:{"\n"}TECHNO{"\n"}20.11.2026{"\n"}WOHNZIMMER BAR
+          NEXT EVENT:{"\n"}CHRISTMAS PARTY{"\n"}04.12.2026{"\n"}MOLLY MALONE + LIVE TIME BAR
         </T>
         <T left={470} top={930} width={220} weight={600} size={11} lh={13}>
           {salesOpen
@@ -212,11 +214,13 @@ export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolea
           align="center"
           transform="lowercase"
         >
-          november 20th, 9pm at wohnzimmer bar! our very first techno-only
-          funktion together with draussen drinnen! expect bouncy beats and
-          groovy rhythms.
+          december 4th, 9 pm – 2 am at molly malone &amp; live time bar! for
+          the first time, we&apos;re bringing two bars together for one big
+          christmas funktion! expect super bouncy techno at live time, your
+          favorite pop hits at molly malone, hot glühwein, and lots of
+          christmas vibes!
         </T>
-        <T left={702} top={1320} weight={400} size={18} lh={22} color="#0A0A0A">
+        <T left={702} top={1356} weight={400} size={18} lh={22} color="#0A0A0A">
           —
         </T>
 
@@ -228,7 +232,7 @@ export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolea
             top: 1430,
             width: 360,
             height: 386,
-            backgroundImage: "url(/gallery/v4/techno-1.jpg)",
+            backgroundImage: "url(/gallery/v4/xmas-1.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -240,7 +244,7 @@ export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolea
             top: 1430,
             width: 360,
             height: 386,
-            backgroundImage: "url(/gallery/v4/techno-2.jpg)",
+            backgroundImage: "url(/gallery/v4/xmas-2.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -252,7 +256,7 @@ export default function DesktopCanvas({ salesOpen = true }: { salesOpen?: boolea
             top: 1430,
             width: 360,
             height: 386,
-            backgroundImage: "url(/gallery/v4/techno-3.jpg)",
+            backgroundImage: "url(/gallery/v4/xmas-3.jpg)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}

@@ -8,7 +8,7 @@ import TicketChooser from "./TicketChooser";
 import { SALES_OPEN } from "@/lib/tickets";
 
 const INTRO_PARAGRAPH =
-  "november 20th, 9pm at wohnzimmer bar! our very first techno-only funktion together with draussen drinnen! expect bouncy beats and groovy rhythms.";
+  "december 4th, 9 pm – 2 am at molly malone & live time bar! for the first time, we’re bringing two bars together for one big christmas funktion! expect super bouncy techno at live time, your favorite pop hits at molly malone, hot glühwein, and lots of christmas vibes!";
 
 export default function HomePage() {
   return (
@@ -61,7 +61,7 @@ export default function HomePage() {
           <p className="text-center mb-10">—</p>
 
           <div className="grid grid-cols-3 gap-1 mb-6">
-            {["techno-1", "techno-2", "techno-3"].map((f) => (
+            {["xmas-1", "xmas-2", "xmas-3"].map((f) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={f}

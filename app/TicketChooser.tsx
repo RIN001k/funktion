@@ -198,7 +198,7 @@ export default function TicketChooser() {
 
         {options?.salesOpen && !loadError && (
           <p className="text-[11px] leading-[14px] font-bold mt-4">
-            18+ event — ID may be checked at the entrance.
+            16+ event — ID may be checked at the entrance.
           </p>
         )}
       </div>
